@@ -26,6 +26,16 @@ export class Cart {
         return false;
     }
 
+    public find(id: number): ProductWraper{
+        for (let i of this.productList){
+            if(i.getProduct().getId() === id){
+                return i;
+            }
+        }
+
+        throw new Error("No se encontró el elemento en el carrito");
+    }
+
     public getTotalPrice(): number{
         let total = 0;
         this.productList.forEach((productWrapper)=>{
